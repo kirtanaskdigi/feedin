@@ -4,7 +4,10 @@ import { pool } from './db'
 
 export const auth = betterAuth({
   database: pool,
-  trustedOrigins: ['http://localhost:3000', 'https://*.workers.dev'],
+  trustedOrigins: (request) => {
+    const origin = request?.headers.get('origin')
+    return ['http://localhost:3000', ...(origin ? [origin] : [])]
+  },
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 6,
