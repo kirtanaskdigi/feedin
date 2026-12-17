@@ -158,7 +158,7 @@ function ProfilePage() {
               <Label>Department</Label>
               <Select
                 value={department}
-                onChange={(e) => setDepartment(e.target.value)}
+                onValueChange={(v) => setDepartment(v)}
               >
                 {DEPARTMENTS.map((d) => (
                   <option key={d} value={d}>

@@ -136,7 +136,7 @@ function AnnouncementsPage() {
                 <Label>Category</Label>
                 <Select
                   value={formCategory}
-                  onChange={(e) => setFormCategory(e.target.value)}
+                  onValueChange={(v) => setFormCategory(v)}
                 >
                   {CATEGORIES.filter((c) => c !== 'All').map((c) => (
                     <option key={c} value={c}>

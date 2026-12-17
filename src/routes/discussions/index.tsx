@@ -176,7 +176,7 @@ function DiscussionsPage() {
                 <Label>Category</Label>
                 <Select
                   value={formCategory}
-                  onChange={(e) => setFormCategory(e.target.value)}
+                  onValueChange={(v) => setFormCategory(v)}
                 >
                   {CATEGORIES.filter((c) => c !== 'All').map((c) => (
                     <option key={c} value={c}>
@@ -219,10 +219,8 @@ function DiscussionsPage() {
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-muted-foreground" />
             <Select
-              aria-label="Filter by date"
               value={dateRange}
-              onChange={(e) => setDateRange(e.target.value as any)}
-              className="w-auto text-xs"
+              onValueChange={(v) => setDateRange(v as any)}
             >
               <option value="all">All time</option>
               <option value="today">Last 24 hours</option>
