@@ -1,4 +1,6 @@
-import { Pool } from '@neondatabase/serverless'
+import { Pool, neonConfig } from '@neondatabase/serverless'
+
+neonConfig.poolQueryViaFetch = true
 
 const connectionString = process.env.DATABASE_URL
 
