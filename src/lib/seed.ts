@@ -2,9 +2,19 @@ import { pool } from './db'
 import { auth } from './auth'
 
 let seeded = false
+let seedPromise: Promise<void> | null = null
 
 export async function ensureSeeded() {
   if (seeded) return
+  if (seedPromise) return seedPromise
+
+  seedPromise = runSeed().finally(() => {
+    seedPromise = null
+  })
+  return seedPromise
+}
+
+async function runSeed() {
   const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM "user"')
   if (rows[0]?.count > 0) {
     seeded = true
