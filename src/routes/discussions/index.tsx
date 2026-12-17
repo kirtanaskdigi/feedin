@@ -30,6 +30,14 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute('/discussions/')({
   validateSearch: searchSchema,
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData({
+      queryKey: ['discussions', '', 'All', 'all'],
+      queryFn: () =>
+        getDiscussions({
+          data: { search: '', category: 'All', dateRange: 'all' },
+        }),
+    }),
   component: DiscussionsPage,
 })
 

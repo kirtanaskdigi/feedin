@@ -26,6 +26,11 @@ import { Textarea } from '#/components/ui/textarea'
 import { authClient } from '#/lib/auth-client'
 
 export const Route = createFileRoute('/discussions/$id')({
+  loader: ({ context, params }) =>
+    context.queryClient.ensureQueryData({
+      queryKey: ['discussion', params.id],
+      queryFn: () => getDiscussionById({ data: { id: params.id } }),
+    }),
   component: DiscussionDetailPage,
 })
 

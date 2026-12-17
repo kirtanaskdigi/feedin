@@ -8,6 +8,11 @@ import { Card } from '#/components/ui/card'
 import { Input } from '#/components/ui/input'
 
 export const Route = createFileRoute('/directory')({
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData({
+      queryKey: ['employees'],
+      queryFn: () => getEmployees(),
+    }),
   component: DirectoryPage,
 })
 

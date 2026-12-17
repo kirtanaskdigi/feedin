@@ -19,6 +19,11 @@ import { Card } from '#/components/ui/card'
 import { authClient } from '#/lib/auth-client'
 
 export const Route = createFileRoute('/')({
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData({
+      queryKey: ['dashboard'],
+      queryFn: () => getDashboardData(),
+    }),
   component: DashboardPage,
 })
 

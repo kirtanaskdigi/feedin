@@ -15,6 +15,11 @@ import { Textarea } from '#/components/ui/textarea'
 import { authClient } from '#/lib/auth-client'
 
 export const Route = createFileRoute('/announcements')({
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData({
+      queryKey: ['announcements', '', 'All'],
+      queryFn: () => getAnnouncements({ data: { search: '', category: 'All' } }),
+    }),
   component: AnnouncementsPage,
 })
 
